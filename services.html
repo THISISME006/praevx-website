@@ -246,10 +246,10 @@ input[type=checkbox]{accent-color:#FF6808;width:18px;height:18px}
 </div>
 </div>
 
-<form class="enquiry" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" style="flex: 2 1 520px; display: flex; flex-direction: column; gap: 20px; background: #F5F6F8; border-radius: 20px; padding: 32px">
+<form class="enquiry" action="https://formsubmit.co/contact@praevx.com" method="POST" style="flex: 2 1 520px; display: flex; flex-direction: column; gap: 20px; background: #F5F6F8; border-radius: 20px; padding: 32px">
 <input type="hidden" name="_subject" value="New service enquiry from praevx.com">
-<p role="status" class="form-ok" hidden style="margin: 0; padding: 14px 16px; border-radius: 10px; background: #E6F4EA; color: #14532D; font-weight: 500">Thank you! Your enquiry has been received. We will be in touch within one business day.</p>
-<p role="alert" class="form-err" hidden style="margin: 0; padding: 14px 16px; border-radius: 10px; background: #FDECEC; color: #7F1D1D; font-weight: 500">Sorry, something went wrong. Please email us at <a href="mailto:contact@praevx.com">contact@praevx.com</a>.</p>
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://praevx.com/thanks.html">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Full name *<input required type="text" name="name" autocomplete="name" style="padding: 13px 14px; border: 1px solid #C9D0DC; border-radius: 10px; background: #FFFFFF"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Company<input name="company" type="text" autocomplete="organization" style="padding: 13px 14px; border: 1px solid #C9D0DC; border-radius: 10px; background: #FFFFFF"></label>
@@ -307,9 +307,5 @@ input[type=checkbox]{accent-color:#FF6808;width:18px;height:18px}
 </footer>
 
 </div>
-<script>
-document.querySelectorAll('form.enquiry').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Sending…';
-fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.reset();f.querySelector('.form-ok').hidden=false;b.textContent='Sent';}).catch(function(){f.querySelector('.form-err').hidden=false;b.disabled=false;b.textContent='Try again';});});});
-</script>
 </body>
 </html>

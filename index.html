@@ -212,10 +212,10 @@ input,textarea,select{font:inherit}
 </a>
 </div>
 </div>
-<form class="enquiry" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; background: #F5F6F8; border-radius: 20px; padding: 32px">
+<form class="enquiry" action="https://formsubmit.co/contact@praevx.com" method="POST" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; background: #F5F6F8; border-radius: 20px; padding: 32px">
 <input type="hidden" name="_subject" value="New enquiry from praevx.com (home page)">
-<p role="status" class="form-ok" hidden style="margin: 0; padding: 14px 16px; border-radius: 10px; background: #E6F4EA; color: #14532D; font-weight: 500">Thanks! We have your message and will reply within one business day.</p>
-<p role="alert" class="form-err" hidden style="margin: 0; padding: 14px 16px; border-radius: 10px; background: #FDECEC; color: #7F1D1D; font-weight: 500">Sorry, something went wrong. Please email us at <a href="mailto:contact@praevx.com">contact@praevx.com</a>.</p>
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://praevx.com/thanks.html">
 <div style="display: flex; flex-wrap: wrap; gap: 18px">
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Name<input required type="text" name="name" style="padding: 13px 14px; border: 1px solid #C9D0DC; border-radius: 10px; background: #FFFFFF"></label>
 <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">Work email<input required type="email" name="email" style="padding: 13px 14px; border: 1px solid #C9D0DC; border-radius: 10px; background: #FFFFFF"></label>
@@ -237,9 +237,5 @@ input,textarea,select{font:inherit}
 </footer>
 
 </div>
-<script>
-document.querySelectorAll('form.enquiry').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Sending…';
-fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.reset();f.querySelector('.form-ok').hidden=false;b.textContent='Sent';}).catch(function(){f.querySelector('.form-err').hidden=false;b.disabled=false;b.textContent='Try again';});});});
-</script>
 </body>
 </html>
